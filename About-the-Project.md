@@ -10,7 +10,7 @@ The project is built using a modern technology stack that ensures scalability, S
 * **Tailwind CSS** + **shadcn/ui** — for fast and responsive UI styling, with full customization support.
 * **Zustand** — a lightweight, minimalistic state management library.
 * **Husky, lint-staged, ESLint, and Prettier** — used to ensure code quality, consistent formatting, and automated Git hooks.
-* **Vitest**a nd **Playwright** — tools for unit and end-to-end testing.
+* **Vitest** and **Playwright** — tools for unit and end-to-end testing.
 * **Supabase** will serve as the backend: authentication, product database, shopping cart, user profiles.
 * Netlify is the current choice for deployment. SSR support on Netlify, or Vercel.
 
@@ -28,6 +28,7 @@ The project includes all the essential pages and features needed for a complete 
 We're planning to implement a number of additional features to enhance user experience and improve technical performance:
 🔧 **Technical Enhancements:**
 *  ✅ SSR
+*  ✅ Playwright - end-to-end testing.
 *  ✅ OAuth authentication — allowing login via third-party providers (e.g., Google).
 *  ✅ CSP (Content Security Policy) — to improve protection against XSS attacks.
 *  ✅ SSL certificates — to ensure encrypted traffic and HTTPS support.
