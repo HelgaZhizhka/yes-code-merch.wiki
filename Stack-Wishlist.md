@@ -24,9 +24,10 @@ TanStack is a type-safe framework combining powerful tools like Router 7, Query,
 * Full order checkout and payment flow
 * Service Worker support
 * OAuth authentication
-* Docker containerization
 * Content Security Policy (CSP)
+* Protection against XSS (Cross-Site Scripting) attacks
 * HTTPS with SSL certificates
+* Docker containerization
 
 
 (Deployment considerations and comparison will be added later)
