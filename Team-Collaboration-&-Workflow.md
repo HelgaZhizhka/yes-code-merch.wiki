@@ -1,4 +1,4 @@
-We follow a structured and transparent process to manage our work using [Linear](https://linear.app/) and principles from the Linear Method.
+We follow a structured and transparent process to manage our work using [Linear](https://linear.app/) and principles from the [Linear method](https://linear.app/method).
 ### Team Roles
 * Team Lead: [Helga Zhyzhka](https://github.com/HelgaZhizhka)
 * Mentor / Reviewer: [Siarhei Bautrukevich](https://github.com/bautrukevich)
