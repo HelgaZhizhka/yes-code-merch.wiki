@@ -1,1 +1,54 @@
-react-query
+## Technology Choices 
+For this project was selected a tech stack that combines modern practices, high performance, scalability, and developer-friendly tools. 
+Here's a breakdown of the technologies used and the reasoning behind each choice:
+1. Start project bundler - [TanStack](https://tanstack.com/) + [pnpm](https://pnpm.io/motivation)
+TanStack is a type-safe framework combining powerful tools like Router 7, Query, and SSR, enabling performant applications with minimal boilerplate. pnpm is significantly faster and more space-efficient than npm/yarn. 
+2. Typing – TypeScript. 
+3. CSS Modules. 
+4. State Management – [Zustand](https://zustand.docs.pmnd.rs/getting-started/introduction) Lightweight, fast, no boilerplate. Hooks-first and ideal for small to mid-sized apps.
+5. API & Backend – [Supabase](https://supabase.com/) Powerful Backend-as-a-Service: comes with authentication, database, real-time subscriptions, and storage out of the box. Easy to set up and customize for project needs.
+6. Styling – [Tailwind CSS](https://tailwindcss.com/) Utility-first, responsive, and scalable. Enables rapid UI development directly in JSX.
+7. UI Components - [shadcn/ui](https://ui.shadcn.com/) Modern UI built on top of Radix UI. Lightweight, customizable, and avoids unnecessary abstraction.
+8. Form Validation – [React 19 Form](https://mattburgess.medium.com/react-hook-form-vs-react-19-1e28009e6557) + [Zod](https://zod.dev/) deeply with TypeScript, offering powerful type inference and a clean, declarative API.
+9. Code Quality | ESLint + Prettier + Husky + lint-staged + stylelint – Git hooks and auto-formatting ensure consistent code quality and style.
+10. Testing – [Vitest](https://vitest.dev/guide/)  + [Playwriting](https://playwright.dev/) Vitest is fast and intuitive for unit tests. Playwright is selected for end-to-end testing due to its multi-browser support, debugging tools, and screenshot capabilities. 
+
+### 🔗 Useful Links
+* [pnpm – Motivation & Benefits](https://pnpm.io/motivation)
+* [Tailwind Workshop](https://tailwind-workshop.vercel.app/)
+* [CSS Modules](https://github.com/css-modules/css-modules)
+* [Supabase documentation](https://supabase.com/docs)
+
+## Planned Features
+* Dark/Light theme toggle
+* Full order checkout and payment flow
+* Service Worker support
+* OAuth authentication
+* Docker containerization
+* Content Security Policy (CSP)
+* HTTPS with SSL certificates
+
+
+(Deployment considerations and comparison will be added later)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
