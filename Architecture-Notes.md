@@ -24,5 +24,6 @@ FSD is framework-agnostic, but fits well with React and TanStack’s code-based 
 
 **Additional resources:**
 Official FSD Docs: [feature-sliced.design](https://feature-sliced.github.io/documentation/ru/)
+
 If you're unsure where to place your logic — ask before coding. 
 It's easier to align early than fix later 
