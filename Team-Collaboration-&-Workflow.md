@@ -27,3 +27,28 @@ Syncs help us stay connected without long meetings — simple, focused, and valu
 We aim to keep communication async-friendly, but don’t hesitate to reach out or schedule a call if needed. Consistency and clarity are more important than speed.
 
 Command chat and video channels will be organized on the Discord server.
+
+### Code Review Principles
+What to look for:
+* Functional Correctness – does the code do what it’s supposed to?
+* Readability / Maintainability – can someone else easily understand and maintain this code?
+* Performance – not always a priority, but watch for expensive operations (e.g. data processing or unnecessary DOM interaction).
+* Error Handling – what happens if something goes wrong?
+* Documentation – prefer self-documenting code; avoid magic numbers, name your variables clearly, and use comments only where needed.
+* Common Sense – if something feels off or unclear, it’s worth pointing out.
+
+**Review Commenting Guidelines:**
+*  Be clear – explain what’s wrong and why.
+*  Be productive – offer suggestions, not just critique.
+*  Be kind – prefer phrases like
+“Consider refactoring this”,
+“Could we simplify this?”,
+“This might be easier to understand if…”
+
+We use [Conventional Comments](https://conventionalcomments.org/) to keep feedback respectful and constructive.
+
+🎥 Recommended:
+[How to Code Review – YouTube](https://www.youtube.com/live/lRtUJFuIyv0?si=KdNpvpy0xuZwvuEj)
+
+[Практики хорошего кода. Часть 1. ](https://helgawebdev.notion.site/1-1a4c30f0dc3180d996bedf8007718673)
+[Практики хорошего кода. Часть 2.](https://helgawebdev.notion.site/2-197c30f0dc31807d9e10fbb39fb41ff0)
