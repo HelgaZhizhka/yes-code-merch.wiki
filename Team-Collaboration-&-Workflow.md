@@ -51,4 +51,5 @@ We use [Conventional Comments](https://conventionalcomments.org/) to keep feedba
 [How to Code Review – YouTube](https://www.youtube.com/live/lRtUJFuIyv0?si=KdNpvpy0xuZwvuEj)
 
 [Практики хорошего кода. Часть 1. ](https://helgawebdev.notion.site/1-1a4c30f0dc3180d996bedf8007718673)
+
 [Практики хорошего кода. Часть 2.](https://helgawebdev.notion.site/2-197c30f0dc31807d9e10fbb39fb41ff0)
