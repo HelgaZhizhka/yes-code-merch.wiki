@@ -22,17 +22,20 @@ features/
     ├── api/
     │   └── authApi.ts          ← низкоуровневые HTTP-запросы (axios / fetch)
     ├── services/
-    │   └── authService.ts      ← бизнес-логика (login, register)
+    │    ├── loginService.ts
+    │    └── registerService.ts      # бизнес-логика сервисы
     ├── lib/
     │   ├── mappers.ts          ← преобразование DTO → Model
     │   └── queries.ts          ← useLoginMutation, useUserQuery
     ├── model/
-    │   ├── store.ts            ← UI-стейт (authToken, isAuth — через Zustand)
+    │   ├── store.ts            ← стор (user, isAuth — Zustand)
     │   └── types.ts            ← типы (интерфейсы) DTO / Model
     └── ui/
-        └── LoginForm.tsx       ← компонент авторизации
+        └── LoginForm.tsx       ← компоненты форм авторизации
+        └── RegisterForm.tsx
 ```
-Поток данных
+
+**Поток данных**
 ```
 [ UI (LoginForm.tsx) ]
         ↓
