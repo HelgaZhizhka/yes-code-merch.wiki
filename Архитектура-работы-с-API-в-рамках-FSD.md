@@ -1,7 +1,7 @@
 ## Общая структура:
-`API Layer → Service Layer → Model/Mapper → Store → View`
+`API Layer → Service Layer → Mapper → React Query Hook → View`
 
-Соблюдаем поток данных строго сверху вниз. 
+Соблюдаем поток данных сверху вниз. 
 
 **Структура по FSD:**
 ```
@@ -20,16 +20,31 @@ src/
 features/
 └── auth/
     ├── api/
-    │   └── authApi.ts          ← низкоуровневые вызовы (axios / SDK)
+    │   └── authApi.ts          ← низкоуровневые HTTP-запросы (axios / fetch)
     ├── services/
     │   └── authService.ts      ← бизнес-логика (login, register)
-    ├── model/
-    │   ├── store.ts            ← zustand store
-    │   └── types.ts            ← типы Model
     ├── lib/
-    │   └── mappers.ts          ← преобразование DTO → Model
+    │   ├── mappers.ts          ← преобразование DTO → Model
+    │   └── queries.ts          ← useLoginMutation, useUserQuery
+    ├── model/
+    │   ├── store.ts            ← UI-стейт (authToken, isAuth — через Zustand)
+    │   └── types.ts            ← типы (интерфейсы) DTO / Model
     └── ui/
-        └── LoginForm.tsx       ← визуальный компонент
+        └── LoginForm.tsx       ← компонент авторизации
+```
+Поток данных
+```
+[ UI (LoginForm.tsx) ]
+        ↓
+[ useLoginMutation (queries.ts) ]
+        ↓
+[ authService.login (services/) ]
+        ↓
+[ loginUser (authApi.ts) ]
+        ↓
+[ axiosInstance.post(...) ]
+        ↓
+[ Backend ]
 
 ```
 
@@ -85,18 +100,3 @@ export const mapDtoToProduct = (dto: ProductDto): Product => ({
 * ❌ raw DTO в UI
 * ❌ прямой доступ к API из Store
 * ❌ отсутствие мапперов и типов
-
-```
-[ View (React) ]
-        ↓
-[ Store (Zustand) ]
-        ↓
-[ Service (features/.../services/) ]
-        ↓
-[ API (shared/api/http.ts или api/products.ts) ]
-        ↓
-[ axios / fetch ]
-        ↓
-[ Backend ]
-
-```
