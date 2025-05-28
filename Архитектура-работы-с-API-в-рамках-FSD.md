@@ -34,6 +34,15 @@ features/
 ```
 
 **DTO → Mapper → Model**
+```
+[ DTO (данные с бэка) ]
+        ↓
+[ Mapper (lib/mappers.ts) ]
+        ↓
+[ Model (model/types.ts) ]
+
+```
+
 DTO (данные с бэка):
 ```
 {
@@ -68,7 +77,7 @@ export const mapDtoToProduct = (dto: ProductDto): Product => ({
 * Store не делает запросов — только Service
 * Мапперы обязательны для всех внешних данных
 * DTO не прокидываются в UI
-* Низкоуровневые вызовы к API (через axios/fetch) оборачиваются в слой api/ и не используются напрямую. Общение с серверо через Service Layer
+* Низкоуровневые вызовы (через axiosInstance / fetch) находятся в shared/api/ и используются только внутри Service Layer.
 
 Антипаттерны
 * ❌ fetch из компонентов
