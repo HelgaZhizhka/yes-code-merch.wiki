@@ -89,7 +89,7 @@ export const mapDtoToProduct = (dto: ProductDto): Product => ({
 Чистота типов, единообразие, отказ от "магических строк" и грязных данных по всему проекту.
 
 * Компоненты не знают об API
-* Store не делает запросов — только Service
+* React Query делает запросы только через Service (useQuery работает как mini-store )
 * Мапперы обязательны для всех внешних данных
 * DTO не прокидываются в UI
 * Низкоуровневые вызовы (через axiosInstance / fetch) находятся в shared/api/ и используются только внутри Service Layer.
@@ -98,5 +98,5 @@ export const mapDtoToProduct = (dto: ProductDto): Product => ({
 * ❌ fetch из компонентов
 * ❌ бизнес-логика в компоненте
 * ❌ raw DTO в UI
-* ❌ прямой доступ к API из Store
+* ❌ прямой доступ к API из React Query / Store
 * ❌ отсутствие мапперов и типов
