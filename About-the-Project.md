@@ -29,9 +29,9 @@ We're planning to implement a number of additional features to enhance user expe
 🔧 **Technical Enhancements:**
 *  ✅ SSR
 *  ✅ Playwright - end-to-end testing.
-*  ✅ OAuth authentication — allowing login via third-party providers (e.g., Google).
 *  ✅ CSP (Content Security Policy) — to improve protection against XSS attacks.
 *  ✅ SSL certificates — to ensure encrypted traffic and HTTPS support.
+*  OAuth authentication — allowing login via third-party providers (e.g., Google).
 *  Dockerized setup — for smoother local development and deployment.
 
 🌈 **User Experience:**
