@@ -11,8 +11,8 @@ The project is built using a modern technology stack that ensures scalability, S
 * **Zustand** — a lightweight, minimalistic state management library.
 * **Husky, lint-staged, ESLint, and Prettier** — used to ensure code quality, consistent formatting, and automated Git hooks.
 * **Vitest** and **Playwright** — tools for unit and end-to-end testing.
-* **Supabase** will serve as the backend: authentication, product database, shopping cart, user profiles.
-* Netlify is the current choice for deployment. SSR support on Netlify, or Vercel.
+* **Supabase** will serve as the backend: authentication, product database, shopping cart, user profiles. ?
+* Netlify is the current choice for deployment. SSR support on Netlify, or Vercel. ? 
 
 ## Core Functionality
 The project includes all the essential pages and features needed for a complete online store:
