@@ -12,7 +12,7 @@ The project is built using a modern technology stack that ensures scalability, S
 * **Husky, lint-staged, ESLint, and Prettier** — used to ensure code quality, consistent formatting, and automated Git hooks.
 * **Vitest** and **Playwright** — tools for unit and end-to-end testing.
 * **Supabase** will serve as the backend: authentication, product database, shopping cart, user profiles. ?
-* Netlify is the current choice for deployment. SSR support on Netlify, or Vercel. ? 
+* Netlify is the current choice for deployment. ? 
 
 ## Core Functionality
 The project includes all the essential pages and features needed for a complete online store:
@@ -37,7 +37,7 @@ We're planning to implement a number of additional features to enhance user expe
 🌈 **User Experience:**
 * ✅ Dark/Light theme toggle — for personalized appearance.
 * Service Workers — to support offline mode nd caching of assets.
-* Implement full order checkout and payment processing ?
+* Implement full order checkout and payment processing - test tools ?
 
 
 
