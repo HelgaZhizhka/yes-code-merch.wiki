@@ -32,7 +32,7 @@ TanStack is a type-safe framework combining powerful tools like Router 7, Query,
 * Protection against XSS (Cross-Site Scripting) attacks
 * HTTPS with SSL certificates
 * Docker containerization
-* Full order checkout and payment flow ?
+* Full order checkout and payment flow ? [Simulate payments to test your integration.](https://docs.stripe.com/testing)
 
 
 (Deployment considerations and comparison will be added later)
