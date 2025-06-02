@@ -9,7 +9,7 @@ TanStack is a type-safe framework combining powerful tools like Router 7, Query,
 5. API & Backend – [Supabase](https://supabase.com/) Powerful Backend-as-a-Service: comes with authentication, database, real-time subscriptions, and storage out of the box. Easy to set up and customize for project needs.
 6. Styling – [Tailwind CSS](https://tailwindcss.com/) Utility-first, responsive, and scalable. Enables rapid UI development directly in JSX.
 7. UI Components - [shadcn/ui](https://ui.shadcn.com/) Modern UI built on top of Radix UI. Lightweight, customizable, and avoids unnecessary abstraction.
-8. Form Validation – [React 19 Form](https://mattburgess.medium.com/react-hook-form-vs-react-19-1e28009e6557) + [Zod](https://zod.dev/) deeply with TypeScript, offering powerful type inference and a clean, declarative API.
+8. Form Validation – [React Hook Form ](https://ui.shadcn.com/docs/components/form)[React 19 Form](https://mattburgess.medium.com/react-hook-form-vs-react-19-1e28009e6557) + [Zod](https://zod.dev/) deeply with TypeScript, offering powerful type inference and a clean, declarative API.
 9. Code Quality | ESLint + Prettier + Husky + lint-staged + stylelint – Git hooks and auto-formatting ensure consistent code quality and style.
 10. Testing – [Vitest](https://vitest.dev/guide/)  + [Playwriting](https://playwright.dev/) Vitest is fast and intuitive for unit tests. Playwright is selected for end-to-end testing due to its multi-browser support, debugging tools, and screenshot capabilities. 
 
