@@ -21,7 +21,7 @@ TanStack is a type-safe framework combining powerful tools like Router 7, Query,
 
 ## Planned Features
 * Dark/Light theme toggle
-* Full order checkout and payment flow
+* Full order checkout and payment flow ?
 * Service Worker support
 * OAuth authentication
 * Content Security Policy (CSP)
