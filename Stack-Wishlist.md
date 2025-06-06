@@ -25,6 +25,8 @@ TanStack is a type-safe framework combining powerful tools like Router 7, Query,
 * [React Hook Form vs React 19](https://mattburgess.medium.com/react-hook-form-vs-react-19-1e28009e6557)
 * [TanStack Router](https://habr.com/ru/articles/871528/)
 * [TanStack React Query](https://dev.to/pedrotech/tanstack-react-query-crash-course-4ggp)
+* [React Query](https://www.youtube.com/watch?v=_3eyfF_iJMY)
+* [Zustand & React query](https://youtu.be/Egg8jH0Yj14?si=QnrT_7iqKW8ta1pZ)
 
 ## Planned Features
 * Dark/Light theme toggle
