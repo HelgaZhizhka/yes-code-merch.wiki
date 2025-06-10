@@ -1,7 +1,7 @@
 # Data Transfer Object to Front-End Model Object
 **DTO → Mapper → Model**
 ```
-[ DTO (данные с бэка) ]
+[ DTO ]
         ↓
 [ Mapper (lib/mappers.ts) ]
         ↓
