@@ -3,7 +3,7 @@
 ```
 [ DTO ]
         ↓
-[ Mapper (lib/mappers.ts) ]
+[ Mapper (model/mappers.ts) ]
         ↓
 [ Model (model/types.ts) ]
 
