@@ -27,6 +27,9 @@ TanStack is a type-safe framework combining powerful tools like Router 7, Query,
 * [TanStack React Query](https://dev.to/pedrotech/tanstack-react-query-crash-course-4ggp)
 * [React Query](https://www.youtube.com/watch?v=_3eyfF_iJMY)
 * [Zustand & React query](https://youtu.be/Egg8jH0Yj14?si=QnrT_7iqKW8ta1pZ)
+* [Tailwindcss](https://tailwindcss.com/)
+* [Tailwindcss Play](https://play.tailwindcss.com/cgJYCp8LoL?layout=preview)
+* [Ttailwind Course](https://tailwind-workshop.vercel.app/introduction)
 
 ## Planned Features
 * Dark/Light theme toggle
