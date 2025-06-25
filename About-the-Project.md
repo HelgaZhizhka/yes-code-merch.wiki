@@ -37,6 +37,10 @@ We're planning to implement a number of additional features to enhance user expe
 🌈 **User Experience:**
 * ✅ Dark/Light theme toggle — for personalized appearance.
 * Service Workers — to support offline mode nd caching of assets.
+* Multi languages
+
+**Back-end:**
+* Multi valutes
 * Implement full order checkout and payment processing - test tools ?
 
 
