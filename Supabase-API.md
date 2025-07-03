@@ -76,9 +76,80 @@ Supabase самостоятельно документирует вседанн�
 * Сессия очищается в хранилище состояния
 * Кеш запросов сбрасывается
 
+## Регистрация пользователя
 
+Проходит в два этапа: **signUp** для создания аккаунта через Supabase Auth и **createViewer** для сохранения дополнительных данных через RPC функцию. 
 
+### Что делает RPC-функция Supabase `complete_registration`
 
+1. **Добавляет или обновляет** профиль пользователя в таблице `customers`.
+2. **Создаёт один или два адреса** в таблице `addresses`:
+    - как минимум — адрес доставки (`shipping`);
+    - дополнительно — отдельный адрес оплаты (`billing`), если не указано, что `useShippingAsBilling = true`.
+
+**Пример объекта RegisterDTO, который отправляется с формы регистрации:**
+
+```
+{
+  email: 'test@example.com',
+  password: 'password',
+  firstName: 'Olga',
+  lastName: 'Zh',
+  phone: '123456789',
+  title: 'Ms.',
+  dateOfBirth: '1977-09-19',
+  company: 'Yes Code',
+  shippingAddresses: [
+    {
+      country: 'ES',
+      city: 'Madrid',
+      streetName: 'Calle Nueva',
+      streetNumber: '12',
+      postalCode: '100000',
+      isDefault: true
+    }
+  ],
+  useShippingAsBilling: true
+}
+```
+
+На клиенте собираем все данные с формы в три этапа:
+
+* 1 – email password
+* 2 - firstName, lastName, phone, и  optional: title,  dateOfBirth, company 
+* 3 – shippingAddresses
+* 4 – useShippingAsBilling по умолчанию - true, если она false, то пользователю необходимо еще ввести billingAddresses с теми же полями, что и для shippingAddresses. 
+
+Все эти данные собираются в три этапа, но отправляются один раз по кнопке Submit. 
+
+###  Что делает RPC внутри
+
+1. Вставляет/обновляет запись в `public.customers`
+
+> В таблицу заносятся:
+> - `first_name`, `last_name`, `title`, `phone`, `email`
+> - дата рождения (`date_of_birth`) и компания (`company`)
+> - `user_id` — автоматически берётся через `auth.uid()`
+
+2. Добавляет адреса в public.addresses
+
+> Адрес доставки (shipping)
+
+> - Всегда создаётся
+> - `is_shipping_address = true`
+> - `is_default_shipping = shipping.isDefault`
+> - Он может также быть и `billing`, если `useShippingAsBilling = true`
+
+> Адрес оплаты (billing)
+
+> - Добавляется только если `useShippingAsBilling = false`
+> - `is_billing_address = true`
+> - `is_default_billing = billing.isDefault`
+
+> Если useShippingAsBilling = true и shipping-адрес дефолтный, то он автоматически помечается и как default billing
+
+В запросе на клиенте используется мэеппер  **mapDataRegistrationFormToRpcArgs(viewer)**. Все данные из формы мапятся в нужные snake_case аргументы через функцию mapDataRegistrationFormToRpcArgs, затем отправляются как rpcArgs. 
+Согласно паттерну, который описан ниже. 
 
 ### Общий архитектурный подход работы с данными API. 
 ### Data Transfer Object to Front-End Model Object
@@ -120,3 +191,26 @@ export const mapDtoToProduct = (dto: ProductDto): Product => ({
 });
 
 ```
+
+###  Таблица `countries` 
+
+Содержит список стран, поддерживаемых на сайте. В проекте один регион, он занесен в константу shared/config – REGION = 'EU';
+
+Каждая страна имеет:
+
+- `iso_code` — двухсимвольный код (например, `'ES'`)
+- `name` — название страны (например, `'Spain'`)
+- `region` — регион (по умолчанию `'EU'`)
+
+### Как получить список стран с клиента
+```
+const { data: countries } = await supabase
+  .from('countries')
+  .select('iso_code, name')
+  .eq('region', EU_REGION);
+```
+
+### Валидация postal_code
+
+Для валидации можем использовать RegExp по странам. [Список почтовых кодов стран](https://en.wikipedia.org/wiki/List_of_postal_codes)
+Возможно есть библиотеки или пакеты для валидации. 
