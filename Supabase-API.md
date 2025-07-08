@@ -1,85 +1,106 @@
-### Документация Supabase
-[Supabase документация](https://supabase.com/dashboard/project/tlnboeuoaezawexbrblg/api?page=users-management)
+### Supabase Documentation
 
-Supabase самостоятельно документирует вседанные, которые в него добавляются. Здесь можно посмотреть не только какие таблицы и какие поля в них существуют, но также примеры запросов. 
+[[Supabase Docs](https://supabase.com/dashboard/project/tlnboeuoaezawexbrblg/api?page=users-management)](https://supabase.com/dashboard/project/tlnboeuoaezawexbrblg/api?page=users-management)
 
-**Взаимодействие с API находится в слое shared**
+Supabase automatically documents all the data added to it. You can explore all tables, fields, and also see example queries.
 
-1. **Доменный сегмент - API функции и интерфейсы**
+**All API interactions are handled in the `shared` layer.**
+
+---
+
+### 1. Domain Layer – API Functions and Interfaces
 
 > **shared/api/supabase-client.ts**
-> Содержит инициализацию клиента Supabase и базовые настройки. 
+> Initializes the Supabase client and sets up basic configuration.
 
 > **shared/api/database.types.ts**
-> Содержит типы данных, сгенерированные на основе схемы Supabase. 
+> Contains types auto-generated based on the Supabase schema.
+
 > **shared/api/auth**
-> Содержит интерфейсы для аутентификации и данных пользователя:
+> Contains interfaces related to authentication and user data:
+>
+> * `LoginDTO` – Login data
+> * `SignUpDTO` – Basic signup data
+> * `RegisterDTO` – Extended registration data
 
-> * LoginDTO - Данные для входа
-> * SignUpDTO - Данные для регистрации
-> * RegisterDTO - Расширенные данные для полной регистрации
+> Provides functions for handling auth:
+>
+> * `login` – Sign in via Supabase Auth
+> * `logout` – Sign out
+> * `signUp` – Create an account
+> * `createViewer` – Create an extended user profile via an RPC (Remote Procedure Call). This allows the client to ask the server to run a predefined function like `complete_registration`, passing arguments as if calling a regular procedure.
+> * `register` – Combines signup + extended profile creation
 
-> Предоставляет функции для работы с аутентификацией:
-> * **login** – Вход пользователя через Supabase Auth
-> * **logout** – Выход из системы
-> * **signUp** – Базовая регистрация аккаунта
-> * **createViewer** – Создание расширенного профиля через RPC (Remote Procedure Call, когда клиент может попросить сервер выполнить заранее созданную функцию (например, complete_registration), передавая ей параметры как при обычном вызове процедуры, но по сети). Об этой функции подробнее написано ниже. 
-> * **register** – Комбинированный метод для полной регистрации (аккаунт + профиль)
+> Utility functions:
+>
+> * `mapViewerDataToRpcArgs` – Converts frontend user data into the format required for the RPC call
 
-> Содержит функции преобразования данных:
+---
 
-> **mapViewerDataToRpcArgs** - Преобразует данные пользователя в формат для RPC-вызовов
+### 2. Viewer Segment
 
-**2. Сегмент viewer**
+> **shared/viewer/model.ts** – Stores current session data and provides selectors to check auth status
+>
+> **shared/session/hooks.ts** – Hooks for session management. Subscribes to auth state on app init, cleans up on unmount, and provides hooks like `useViewerState`
 
-> *  **shared/viewer/model.ts** – Хранит данные текущей сессии. Предоставляет селекторы для проверки авторизации. 
-> *  **shared/session/hooks.ts** – хуки: подписка на получение сессии при инициализацию главного компонента App, и описывается при размонтировании, логи и регистрация, logout, useViewerState - хук, который отдает состояния сессии
+---
 
-**4. Компоненты для конкретных страниц**
+### 3. Page-specific Components
 
 **pages/login/hooks.ts**
+Hook for login form:
 
-Реализация хуков формы логина:
-* **useLoginForm** Объединяет React Hook Form с мутацией логина
+* `useLoginForm` – Integrates React Hook Form with login mutation
 
 **pages/registration/hooks.ts**
+Hook for registration form:
 
-Реализация хуков формы регистрации:
-* **useRegistrationForm** Управляет данными формы и вызывает API
+* `useRegistrationForm` – Manages form data and triggers the API call
 
-### Поток данных при работе с Supabase
-**Инициализация сессии:**
-При загрузке приложения проверяется наличие активной сессии. Состояние аутентификации помещается в глобальное хранилище Zustand
+---
 
-**Вход пользователя:**
-* Форма логина собирает данные пользователя
-* Хук **useLogin** вызывает функцию **login** из API-слоя
-* Результат сохраняется в хранилище session
+### Data Flow Overview
 
-**Регистрация пользователя:**
-* Форма регистрации собирает данные профиля. 
-* Хук **useRegister** вызывает функцию **register**. 
-* API-функция **register** выполняет два последовательных вызова: **signUp** для создания аккаунта через Supabase Auth и **createViewer** для сохранения дополнительных данных через RPC
+**Session Initialization:**
+On app load, the auth state is checked and stored in a global Zustand store.
 
-**Выход пользователя:**
-* Хук **useLogout** вызывает API-функцию **logout**
-* Сессия очищается в хранилище состояния
-* Кеш запросов сбрасывается
+**User Login:**
 
-## Регистрация пользователя
+* Login form collects data
+* `useLogin` calls the `login` function
+* The result is saved into the session store
 
-Проходит в два этапа: **signUp** для создания аккаунта через Supabase Auth и **createViewer** для сохранения дополнительных данных через RPC функцию. 
+**User Registration:**
 
-### Что делает RPC-функция Supabase `complete_registration`
+* Registration form collects profile info
+* `useRegister` calls `register`
+* `register` performs two sequential actions: `signUp` (create account) + `createViewer` (save extended profile via RPC)
 
-1. **Добавляет или обновляет** профиль пользователя в таблице `customers`.
-2. **Создаёт один или два адреса** в таблице `addresses`:
-    - как минимум — адрес доставки (`shipping`);
-    - дополнительно — отдельный адрес оплаты (`billing`), если не указано, что `useShippingAsBilling = true`.
+**User Logout:**
 
-**Пример объекта RegisterDTO, который отправляется с формы регистрации:**
+* `useLogout` calls the `logout` function
+* Clears session store and resets query cache
 
-```
+---
+
+## User Registration Flow
+
+Registration happens in two steps:
+
+1. `signUp` via Supabase Auth
+2. `createViewer` via Supabase RPC function
+
+### What `complete_registration` RPC does:
+
+1. **Inserts or updates** the profile in the `customers` table.
+2. **Creates one or two addresses** in the `addresses` table:
+
+   * always creates a shipping address
+   * adds a billing address if `useShippingAsBilling = false`
+
+**Example RegisterDTO sent from the form:**
+
+```ts
 {
   email: 'test@example.com',
   password: 'password',
@@ -103,58 +124,59 @@ Supabase самостоятельно документирует вседанн�
 }
 ```
 
-На клиенте собираем все данные с формы в три этапа:
+**Form Step Breakdown:**
 
-* 1 – email password
-* 2 - firstName, lastName, phone, и  optional: title,  dateOfBirth, company 
-* 3 – shippingAddresses
-* 4 – useShippingAsBilling по умолчанию - true, если она false, то пользователю необходимо еще ввести billingAddresses с теми же полями, что и для shippingAddresses. 
+1. Email + Password
+2. First name, last name, phone, (optional: title, DOB, company)
+3. Shipping address
+4. `useShippingAsBilling` – default is `true`. If `false`, user provides billing address
 
-Все эти данные собираются в три этапа, но отправляются один раз по кнопке Submit. 
+All this is submitted once when clicking Submit.
 
-###  Что делает RPC внутри
+---
 
-1. Вставляет/обновляет запись в `public.customers`
+### RPC Details
 
-> В таблицу заносятся:
-> - `first_name`, `last_name`, `title`, `phone`, `email`
-> - дата рождения (`date_of_birth`) и компания (`company`)
-> - `user_id` — автоматически берётся через `auth.uid()`
+1. Inserts/updates entry in `public.customers`
 
-2. Добавляет адреса в public.addresses
+   * `first_name`, `last_name`, `title`, `phone`, `email`
+   * `date_of_birth`, `company`
+   * `user_id` from `auth.uid()`
 
-> Адрес доставки (shipping)
+2. Inserts entries into `public.addresses`
 
-> - Всегда создаётся
-> - `is_shipping_address = true`
-> - `is_default_shipping = shipping.isDefault`
-> - Он может также быть и `billing`, если `useShippingAsBilling = true`
+**Shipping address:**
 
-> Адрес оплаты (billing)
+* Always created
+* `is_shipping_address = true`
+* `is_default_shipping` set from input
+* If `useShippingAsBilling = true`, it also acts as billing
 
-> - Добавляется только если `useShippingAsBilling = false`
-> - `is_billing_address = true`
-> - `is_default_billing = billing.isDefault`
+**Billing address:**
 
-> Если useShippingAsBilling = true и shipping-адрес дефолтный, то он автоматически помечается и как default billing
+* Only created if `useShippingAsBilling = false`
+* `is_billing_address = true`
+* `is_default_billing` set from input
 
-В запросе на клиенте используется мэеппер  **mapDataRegistrationFormToRpcArgs(viewer)**. Все данные из формы мапятся в нужные snake_case аргументы через функцию mapDataRegistrationFormToRpcArgs, затем отправляются как rpcArgs. 
-Согласно паттерну, который описан ниже. 
+Client-side uses `mapDataRegistrationFormToRpcArgs(viewer)` to format form data into `snake_case` arguments for the RPC call.
 
-### Общий архитектурный подход работы с данными API. 
-### Data Transfer Object to Front-End Model Object
+---
+
+## API Architecture Pattern
+
 **DTO → Mapper → Model**
-```
+
+```ts
 [ DTO ]
-        ↓
+     ↓
 [ Mapper (model/mappers.ts) ]
-        ↓
+     ↓
 [ Model (model/types.ts) ]
-
 ```
 
-DTO:
-```
+**Example DTO:**
+
+```ts
 {
   "product_id": 123,
   "product_name": "Cool T-Shirt",
@@ -162,8 +184,10 @@ DTO:
   "created_at": "2024-04-22T10:00:00Z"
 }
 ```
-Model:
-```
+
+**Mapped Model:**
+
+```ts
 interface Product {
   id: number;
   title: string;
@@ -171,36 +195,42 @@ interface Product {
   createdAt: Date;
 }
 ```
-Mapper:
-```
+
+**Mapper Function:**
+
+```ts
 export const mapDtoToProduct = (dto: ProductDto): Product => ({
   id: dto.product_id,
   title: dto.product_name,
   price: dto.product_price,
   createdAt: new Date(dto.created_at),
 });
-
 ```
 
-###  Таблица `countries` 
+---
 
-Содержит список стран, поддерживаемых на сайте. В проекте один регион, он занесен в константу shared/config – REGION = 'EU';
+### `countries` Table
 
-Каждая страна имеет:
+Stores a list of supported countries. The app currently uses a single region hardcoded in `shared/config`: `REGION = 'EU'`.
 
-- `iso_code` — двухсимвольный код (например, `'ES'`)
-- `name` — название страны (например, `'Spain'`)
-- `region` — регион (по умолчанию `'EU'`)
+Each country includes:
 
-### Как получить список стран с клиента
-```
+* `iso_code` – two-letter code (e.g. 'ES')
+* `name` – full country name (e.g. 'Spain')
+* `region` – default is 'EU'
+
+**How to fetch countries from the client:**
+
+```ts
 const { data: countries } = await supabase
   .from('countries')
   .select('iso_code, name')
   .eq('region', EU_REGION);
 ```
 
-### Валидация postal_code
+### Postal Code Validation
 
-Для валидации можем использовать RegExp по странам. [Список почтовых кодов стран](https://en.wikipedia.org/wiki/List_of_postal_codes)
-Возможно есть библиотеки или пакеты для валидации. 
+Use RegExp per country for postal code validation. See:
+[https://en.wikipedia.org/wiki/List\_of\_postal\_codes](https://en.wikipedia.org/wiki/List_of_postal_codes)
+
+You can also explore libraries or npm packages that offer postal code validation per country.
