@@ -30,6 +30,7 @@ TanStack is a type-safe framework combining powerful tools like Router 7, Query,
 * [Tailwindcss](https://tailwindcss.com/)
 * [Tailwindcss Play](https://play.tailwindcss.com/cgJYCp8LoL?layout=preview)
 * [Ttailwind Course](https://tailwind-workshop.vercel.app/introduction)
+* [Zod 4](https://zod.dev/v4)
 
 ## Planned Features
 * Dark/Light theme toggle
