@@ -33,17 +33,15 @@ TanStack is a type-safe framework combining powerful tools like Router 7, Query,
 * [Zod 4](https://zod.dev/v4)
 
 ## Planned Features
-* Dark/Light theme toggle
+
 * Service Worker support
 * OAuth authentication
 * Content Security Policy (CSP)
 * Protection against XSS (Cross-Site Scripting) attacks
-* HTTPS with SSL certificates
+
 * Docker containerization
-* Full order checkout and payment flow ? [Simulate payments to test your integration.](https://docs.stripe.com/testing)
+* Full order checkout and payment flow? [Simulate payments to test your integration.](https://docs.stripe.com/testing)
 
-
-(Deployment considerations and comparison will be added later)
 
 
 
