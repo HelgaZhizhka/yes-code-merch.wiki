@@ -4,7 +4,7 @@ The Linear Method is a modern way to manage product development. It helps teams 
 ### Team Roles
 * Team Lead: [Helga Zhyzhka](https://github.com/HelgaZhizhka)
 * Mentor / Reviewer: [Siarhei Bautrukevich](https://github.com/bautrukevich)
-* Team Members: 
+* Team Members: [AngelinaBz](https://github.com/AngelinaBz)
 
 ### Workflow Summary
 1. Sprint Planning: The team lead creates tasks for the sprint in Linear.
@@ -29,8 +29,8 @@ Command chat and video channels will be organized on the Discord server.
 
 ### Code Review Principles
 What to look for:
-* Functional Correctness – does the code do what it’s supposed to?
-* Readability / Maintainability – can someone else easily understand and maintain this code?
+* Functional Correctness – Does the code do what it’s supposed to?
+* Readability / Maintainability – Can someone else easily understand and maintain this code?
 * Performance – not always a priority, but watch for expensive operations (e.g. data processing or unnecessary DOM interaction).
 * Error Handling – what happens if something goes wrong?
 * Documentation – prefer self-documenting code; avoid magic numbers, name your variables clearly, and use comments only where needed.
@@ -40,7 +40,7 @@ What to look for:
 *  Be clear – explain what’s wrong and why.
 *  Be productive – offer suggestions, not just critique.
 *  Be kind – prefer phrases like
-“Consider refactoring this”,
+“Consider refactoring this.”,
 “Could we simplify this?”,
 “This might be easier to understand if…”
 
