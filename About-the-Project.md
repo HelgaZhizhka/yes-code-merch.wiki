@@ -12,7 +12,7 @@ The project is built using a modern technology stack that ensures scalability, S
 * **Husky, lint-staged, ESLint, and Prettier** — used to ensure code quality, consistent formatting, and automated Git hooks.
 * **Vitest** and **Playwright** — tools for unit and end-to-end testing.
 * **Supabase** will serve as the backend: authentication, product database, shopping cart, user profiles. ?
-* Netlify is the current choice for deployment. ? 
+* Netlify — deploy
 
 ## Core Functionality
 The project includes all the essential pages and features needed for a complete online store:
@@ -27,21 +27,21 @@ The project includes all the essential pages and features needed for a complete 
 ## Planned Extra Features (beyond the original scope)
 We're planning to implement a number of additional features to enhance user experience and improve technical performance:
 🔧 **Technical Enhancements:**
-*  ✅ SSR
+*  ✅ SSR / ISR / SSG
 *  ✅ Playwright - end-to-end testing.
 *  ✅ CSP (Content Security Policy) — to improve protection against XSS attacks.
-*  ✅ SSL certificates — to ensure encrypted traffic and HTTPS support.
-*  Magic link authentication — allowing authentification with [Magic Link](https://supabase.com/docs/guides/auth/auth-email-passwordless#with-magic-link)
+
+*  Magic link authentication — allowing authentication with [Magic Link](https://supabase.com/docs/guides/auth/auth-email-passwordless#with-magic-link)
 *  Dockerized setup — for smoother local development and deployment.
 
 🌈 **User Experience:**
 * ✅ Dark/Light theme toggle — for personalized appearance.
 * Service Workers — to support offline mode nd caching of assets.
-* Multi languages
+* Multilingual
 
 **Back-end:**
-* Multi valutes
-* Implement full order checkout and payment processing - test tools ?
+* Multiple currencies
+* Implement full order checkout and payment processing - test tools?
 
 
 
