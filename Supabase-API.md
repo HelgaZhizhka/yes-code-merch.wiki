@@ -227,10 +227,3 @@ const { data: countries } = await supabase
   .select('iso_code, name')
   .eq('region', EU_REGION);
 ```
-
-### Postal Code Validation
-
-Use RegExp per country for postal code validation. See:
-[https://en.wikipedia.org/wiki/List\_of\_postal\_codes](https://en.wikipedia.org/wiki/List_of_postal_codes)
-
-You can also explore libraries or npm packages that offer postal code validation per country.
