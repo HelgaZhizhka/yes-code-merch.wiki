@@ -29,3 +29,48 @@ FSD is framework-agnostic, but fits well with React and TanStack’s code-based 
 
 If you're unsure where to place your logic — ask before coding. 
 It's easier to align early than fix later 
+
+## Common API Architecture Pattern
+
+**DTO → Mapper → Model**
+
+```ts
+[ DTO ]
+     ↓
+[ Mapper (model/mappers.ts) ]
+     ↓
+[ Model (model/types.ts) ]
+```
+
+**Example DTO:**
+
+```ts
+{
+  "product_id": 123,
+  "product_name": "Cool T-Shirt",
+  "product_price": 29.99,
+  "created_at": "2024-04-22T10:00:00Z"
+}
+```
+
+**Mapped Model:**
+
+```ts
+interface Product {
+  id: number;
+  title: string;
+  price: number;
+  createdAt: Date;
+}
+```
+
+**Mapper Function:**
+
+```ts
+export const mapDtoToProduct = (dto: ProductDto): Product => ({
+  id: dto.product_id,
+  title: dto.product_name,
+  price: dto.product_price,
+  createdAt: new Date(dto.created_at),
+});
+```
