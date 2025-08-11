@@ -1,3 +1,18 @@
+## Session Management
+- __Session State__: Stored in the viewer store (`useViewerStore`), which tracks:
+
+  - `status`: initial, loading, authenticated, guest, error
+  - `session`: Supabase session object or null
+  - `error`: last error
+
+- __Persistence__: Store is persisted in local storage (`enablePersist: true`).
+
+- __Initialization__: On app start, `useInitViewer`:
+
+  - Loads the current session from Supabase (`getSession`)
+  - Subscribes to session changes (`onAuthStateChange`)
+  - Updates the viewer store accordingly
+
 ## Login Flow
 - __Form__: Email and password (validated via zod).
 
