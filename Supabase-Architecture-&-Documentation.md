@@ -31,3 +31,5 @@ This document details the complete authentication flow in the Yes Code Merch pro
 - Uses `createClient<Database>(SUPABASE_URL, SUPABASE_ANON_KEY)` with strict typing.
 - All API calls use this client instance.
 
+## Ecommerce database diagram
+https://dbdiagram.io/d/Ecommerce-database-\diagram-6899ccd51d75ee360a0679af
