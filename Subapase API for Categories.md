@@ -1,4 +1,5 @@
 ## Categories helpers RPC functions
+
 These helpers use the generated `Database` types (`supabase gen types typescript`) and your initialized Supabase client.
 ```
 import { supabase } from '@/shared/api/supabaseClient';
@@ -6,15 +7,6 @@ import type { Database } from '@shared/api/database.types';
 
 type Public = Database['public'];
 export type Category = Public['Tables']['categories']['Row'];
-
-export type CategoryNode = {
-  id: string;
-  name: string;
-  slug: string;
-  parent_id: string | null;
-  depth: number; // 0 for root in the subtree; increments downward
-};
-
 ```
 #### `getCategoryBySlug(slug)`
 
@@ -27,6 +19,7 @@ Fetch a single category by its unique `slug`. Useful for routing (e.g., `/c/:slu
 
 **Data source**  
 `public.categories` (read-only on the client under our RLS/grants).
+
 **Implementation**
 ```
 export const getCategoryBySlug = async (slug: string) => {
@@ -193,6 +186,14 @@ const kids = cat ? await getCategoryChildren(cat.id) : [];
 
 **Signature**
 ```
+export type CategoryNode = {
+  id: string;
+  name: string;
+  slug: string;
+  parent_id: string | null;
+  depth: number; // 0 for root in the subtree; increments downward
+};
+
 async function getCategoryTree(rootId: string): Promise<CategoryNode[]>
 ```
 **Purpose**  
