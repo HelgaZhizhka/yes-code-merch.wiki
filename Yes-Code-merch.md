@@ -1,4 +1,4 @@
-Welcome to the yes-code-merch – our eCommerce application! This is an online merch store created by our Yes Code team. It was developed as an enhanced version of the final project assignment for the [RS School course](https://rs.school/courses/javascript-ru). The complete technical requirements for the original task can be found here: [RS eCommerce Application](https://github.com/rolling-scopes-school/tasks/tree/master/tasks/eCommerce-Application).
+Welcome to the yes-code-merch – eCommerce application! This is an online merch store created by our Yes Code team. It was developed as an enhanced version of the final project assignment for the [RS School course](https://rs.school/courses/javascript-ru). The complete technical requirements for the original task can be found here: [RS eCommerce Application](https://github.com/rolling-scopes-school/tasks/tree/master/tasks/eCommerce-Application).
 
 The store provides users with an interactive and seamless shopping experience — from product discovery, filtering, and sorting to the final checkout.
 

@@ -3,7 +3,7 @@ For this project was selected a tech stack that combines modern practices, high 
 Here's a breakdown of the technologies used and the reasoning behind each choice:
 1. Start project bundler - [TanStack](https://tanstack.com/) + [pnpm](https://pnpm.io/motivation)
 TanStack is a type-safe framework combining powerful tools like Router 7, Query, and SSR, enabling performant applications with minimal boilerplate. pnpm is significantly faster and more space-efficient than npm/yarn. TanStack Code routing. 
-2. Typing – TypeScript. 
+2. TypeScript. 
 3. CSS Modules. 
 4. State Management – [Zustand](https://zustand.docs.pmnd.rs/getting-started/introduction) Lightweight, fast, no boilerplate. Hooks-first and ideal for small to mid-sized apps.
 5. API & Backend – 
@@ -38,9 +38,7 @@ TanStack is a type-safe framework combining powerful tools like Router 7, Query,
 * OAuth authentication
 * Content Security Policy (CSP)
 * Protection against XSS (Cross-Site Scripting) attacks
-
-* Docker containerization
-* Full order checkout and payment flow? [Simulate payments to test your integration.](https://docs.stripe.com/testing)
+* Full order checkout and payment flow.  [Simulate payments to test your integration.](https://docs.stripe.com/testing)
 
 
 
