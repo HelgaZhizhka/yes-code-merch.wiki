@@ -1,4 +1,4 @@
-# E‑commerce Product and Categories Architecture
+# E‑commerce Product Architecture
 
 **Based on the Commercetools model, adapted for Supabase.**
 In the catalog, every product entity is linked to a **Product Type**.
@@ -53,7 +53,6 @@ Categories form a tree using a self‑reference (`parent_id`). A product can bel
 ### Client rules (recommended)
 - **Header menu:** fetch **root categories** (`parent_id IS NULL`).
 - **Category page:** list child categories for any depth (use an RPC like `get_category_subtree(category_id)`).
-- **Breadcrumbs:** build the chain from root to current (use an RPC like `get_category_ancestors(category_id)`).
 ---
 ## 5. Discounts & Coupons
 We separate two independent mechanisms:
