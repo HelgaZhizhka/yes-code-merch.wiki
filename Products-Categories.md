@@ -50,9 +50,9 @@ Images are attached to **variants**, so different colors can have different gall
 ---
 ## 4. Categories
 Categories form a tree using a self‑reference (`parent_id`). A product can belong to multiple categories through a many‑to‑many link.
-### Client rules (recommended)
-- **Header menu:** fetch **root categories** (`parent_id IS NULL`).
-- **Category page:** list child categories for any depth (use an RPC like `get_category_subtree(category_id)`).
+### Client flow and API
+- **Header / footer menu:** fetch **root categories** (`parent_id IS NULL`). `getRootCategories`
+- **Category page:** list child categories for any depth ( RPC `get_all_categories_tree`). API - `getCategoriesTree` to get all tree categories. To get breadcrumbs - `getCategoryBreadcrumbPaths`
 ---
 ## 5. Discounts & Coupons
 We separate two independent mechanisms:
@@ -89,7 +89,7 @@ We separate two independent mechanisms:
 ## 6. Implementation Notes
 - Store images in **Supabase Storage** and use **Image Transform** parameters (`width`, `height`, `resize`, `quality`, `format`) for responsive images.
 - Use RLS to protect user‑owned data (carts, orders, addresses). Catalog tables should be read‑only for public, write by admin/service role.
-- Prefer **RPCs** for complex reads (PLP, category trees, breadcrumbs, pricing).
+- Prefer **RPCs** for complex reads (PLP, category trees, pricing).
 - Pagination: use `page` + `page_size` (LIMIT/OFFSET) initially; switch to cursor‑based if needed for scale.
 - Sorting: whitelist fields in RPC (e.g., `price`, `name`, `created_at`) and sanitize direction.
 ---
