@@ -3,13 +3,13 @@ Basic project requirements [RS eCommerce Application requirements](https://githu
 
 ## Project Documentation
 
-**docs/architecture** - FSD project structure
-**docs/README_SUPABASE** - Supabase project structure
-**docs/README_TANSTACK** - TanStack in the project 
-**docs/ADDRESS_ENTITY** - API flow addresses
-**docs/CATEGORIES** -  API flow categories and breadcrumbs
-**docs/CUSTOMER_ENTITY** -  API flow customer
-**docs/PRODUCT_ENTITY** -  API flow catalog products
+*  **docs/architecture** - FSD project structure
+*  **docs/README_SUPABASE** - Supabase project structure
+*  **docs/README_TANSTACK** - TanStack in the project 
+*  **docs/ADDRESS_ENTITY** - API flow addresses
+*  **docs/CATEGORIES** -  API flow categories and breadcrumbs
+*  **docs/CUSTOMER_ENTITY** -  API flow customer
+* **docs/PRODUCT_ENTITY** -  API flow catalog products
 
 
 The project is built using a modern technology stack that ensures scalability, SSR support, testability, and developer convenience:
