@@ -50,6 +50,7 @@ We're planning to implement a number of additional features to enhance user expe
 * Multilingual
 
 **Back-end:**
+**Redis** cashe database service
 * Multiple currencies
 * Implement full order checkout and payment processing - test tools?
 
